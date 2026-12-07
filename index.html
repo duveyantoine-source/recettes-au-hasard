@@ -73,6 +73,25 @@
   </section>
 </main>
 
+<dialog id="fiche">
+  <div class="fiche-entete">
+    <div><h2 id="fiche-titre"></h2><div id="fiche-tags"></div></div>
+    <button type="button" id="fiche-fermer" aria-label="Fermer">✕</button>
+  </div>
+  <div class="fiche-pers"><span class="label">Pour</span>
+    <div class="stepper"><button type="button" id="fiche-moins">−</button><span id="fiche-pers"></span><button type="button" id="fiche-plus">+</button></div>
+  </div>
+  <h3>Ingrédients</h3>
+  <ul id="fiche-ingredients" class="fiche-ingredients"></ul>
+  <h3>Étapes <span id="fiche-progres" class="petit"></span></h3>
+  <ol id="fiche-etapes" class="fiche-etapes"></ol>
+  <div class="fiche-bas">
+    <button type="button" id="fiche-reset" class="lien">Décocher les étapes</button>
+    <button type="button" id="fiche-faite" class="principal">✓ Recette réalisée</button>
+  </div>
+  <p class="petit">Étapes lues automatiquement sur les fiches scannées : une petite faute peut subsister.</p>
+</dialog>
+
 <script src="recettes.js"></script>
 <script src="app.js"></script>
 </body>

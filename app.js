@@ -9,10 +9,11 @@
   const parId = new Map(RECETTES.map(r => [r.id, r]));
 
   // ---- État (sauvegardé dans le navigateur) ----
-  let etat = { nombre: 3, personnes: 3, tirage: [], coches: {}, filtres: { rapidite: [], viandes: [], feculents: [], saisons: [], legumes: [] }, recherche: "", placard: true, varier: { actif: true, soupe: 1, feculent: 2, legume: 2, viande: 0, rapides: 0 } };
+  let etat = { nombre: 3, personnes: 3, tirage: [], coches: {}, filtres: { rapidite: [], viandes: [], feculents: [], saisons: [], legumes: [] }, recherche: "", placard: true, etapes: {}, faites: {}, varier: { actif: true, soupe: 1, feculent: 2, legume: 2, viande: 0, rapides: 0 } };
   try { const s = JSON.parse(localStorage.getItem(CLE)); if (s) etat = Object.assign(etat, s, { filtres: Object.assign(etat.filtres, s.filtres || {}) }); } catch (e) {}
   etat.varier = Object.assign({ actif: true, soupe: 1, feculent: 2, legume: 2, viande: 0, rapides: 0 }, etat.varier || {});
   etat.filtres.rapidite = etat.filtres.rapidite || [];
+  etat.etapes = etat.etapes || {}; etat.faites = etat.faites || {};
   etat.tirage = etat.tirage.filter(t => parId.has(t.id));
   const sauver = () => localStorage.setItem(CLE, JSON.stringify(etat));
 
@@ -172,6 +173,41 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const tags = r => `<div class="tags"><span class="tag temps">⏱ ${esc(r.temps)}</span>${[...r.viandes, ...r.feculents, ...r.saisons].map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>`;
 
+  function badge(r) {
+    const fait = etat.faites[r.id];
+    const coches = (etat.etapes[r.id] || []).filter(Boolean).length;
+    if (fait) return `<span class="badge fait">✓ Réalisée le ${new Date(fait).toLocaleDateString("fr-FR")}</span>`;
+    if (coches) return `<span class="badge encours">En cours : ${coches}/${r.etapes.length} étapes</span>`;
+    return "";
+  }
+
+  // ---- Fiche recette (étapes à cocher) ----
+  let fiche = null;   // { id, pos (index dans le tirage ou null), personnes }
+  function ouvrirFiche(id, pos) {
+    const t = pos != null ? etat.tirage[pos] : null;
+    fiche = { id, pos: t ? pos : null, personnes: t ? t.personnes : etat.personnes };
+    afficherFiche();
+    const d = $("fiche"); if (!d.open) d.showModal();
+  }
+  function afficherFiche() {
+    if (!fiche) return;
+    const r = parId.get(fiche.id), f = fiche.personnes / (r.portions || 1);
+    $("fiche-titre").textContent = r.nom;
+    $("fiche-tags").innerHTML = tags(r) + badge(r);
+    $("fiche-pers").textContent = fiche.personnes + " pers.";
+    $("fiche-ingredients").innerHTML = r.ingredients.map(i => {
+      const { qte, unite } = normaliser(i.quantite * f, i.unite);
+      return `<li class="${i.placard ? "placard" : ""}"><span>${esc(i.nom)}</span><span class="qte">${formater(arrondir(qte, unite), unite)}</span></li>`;
+    }).join("");
+    const coches = etat.etapes[r.id] || [];
+    $("fiche-etapes").innerHTML = r.etapes.map((e, k) => `<li class="${coches[k] ? "coche" : ""}">
+      <label><input type="checkbox" data-etape="${k}" ${coches[k] ? "checked" : ""}>
+      <div>${e.map(p => `<p>${esc(p)}</p>`).join("")}</div></label></li>`).join("");
+    const n = coches.filter(Boolean).length;
+    $("fiche-progres").textContent = "(" + n + "/" + r.etapes.length + ")";
+    $("fiche-faite").textContent = etat.faites[r.id] ? "↺ Marquer comme non réalisée" : "✓ Recette réalisée";
+  }
+
   function afficherFiltres() {
     document.querySelectorAll(".puces").forEach(div => {
       const g = div.dataset.filtre;
@@ -203,7 +239,8 @@
       const r = parId.get(t.id);
       return `<article class="carte">
         <span class="jour">${JOURS[pos] || "Repas " + (pos + 1)}</span>
-        <h3>${esc(r.nom)}</h3>
+        <h3><button type="button" class="ouvrir" data-ouvrir="${r.id}" data-pos="${pos}">${esc(r.nom)}</button></h3>
+        ${badge(r)}
         ${tags(r)}
         <ul>${r.ingredients.filter(i => !i.placard).map(i => `<li>${esc(i.nom)}</li>`).join("")}</ul>
         <div class="bas">
@@ -224,7 +261,7 @@
     $("titre-parcourir").textContent = "Parcourir les recettes (" + liste.length + ")";
     const pris = new Set(etat.tirage.map(t => t.id));
     $("liste-parcourir").innerHTML = liste.length ? liste.map(r => `<div class="ligne-recette">
-        <div class="infos"><strong>${esc(r.nom)}</strong>${tags(r)}</div>
+        <div class="infos"><button type="button" class="ouvrir" data-ouvrir="${r.id}"><strong>${esc(r.nom)}</strong></button>${badge(r)}${tags(r)}</div>
         <button type="button" data-ajouter="${r.id}" ${pris.has(r.id) || etat.tirage.length >= 7 ? "disabled" : ""}>${pris.has(r.id) ? "Choisie" : "+ Ajouter"}</button>
       </div>`).join("") : `<p class="vide">Aucune recette ne correspond.</p>`;
 
@@ -263,6 +300,19 @@
       sauver(); afficher();
     }
     else if (b.id === "reset-filtres") { GROUPES.forEach(g => etat.filtres[g] = []); etat.recherche = ""; sauver(); afficher(); }
+    else if (b.dataset.ouvrir) ouvrirFiche(+b.dataset.ouvrir, b.dataset.pos != null ? +b.dataset.pos : null);
+    else if (b.id === "fiche-fermer") $("fiche").close();
+    else if (b.id === "fiche-plus" || b.id === "fiche-moins") {
+      fiche.personnes = Math.max(1, fiche.personnes + (b.id === "fiche-plus" ? 1 : -1));
+      if (fiche.pos != null && etat.tirage[fiche.pos] && etat.tirage[fiche.pos].id === fiche.id) { etat.tirage[fiche.pos].personnes = fiche.personnes; sauver(); afficher(); }
+      afficherFiche();
+    }
+    else if (b.id === "fiche-reset") { delete etat.etapes[fiche.id]; sauver(); afficher(); afficherFiche(); }
+    else if (b.id === "fiche-faite") {
+      if (etat.faites[fiche.id]) delete etat.faites[fiche.id];
+      else { etat.faites[fiche.id] = Date.now(); delete etat.etapes[fiche.id]; }
+      sauver(); afficher(); afficherFiche();
+    }
     else if (b.id === "tirer") tirer();
     else if (b.id === "imprimer") window.print();
     else if (b.id === "copier") {
@@ -270,11 +320,19 @@
     }
   });
   document.addEventListener("change", e => {
+    if (e.target.dataset.etape != null && fiche) {
+      const arr = etat.etapes[fiche.id] = etat.etapes[fiche.id] || [];
+      arr[+e.target.dataset.etape] = e.target.checked;
+      const r = parId.get(fiche.id);
+      if (r.etapes.every((_, k) => arr[k]) && !etat.faites[fiche.id]) { etat.faites[fiche.id] = Date.now(); delete etat.etapes[fiche.id]; }
+      sauver(); afficher(); afficherFiche(); return;
+    }
     if (e.target.dataset.cle) { etat.coches[e.target.dataset.cle] = e.target.checked; sauver(); afficher(); }
     else if (e.target.id === "varier-actif") { etat.varier.actif = e.target.checked; sauver(); afficher(); }
     else if (e.target.dataset.limite) { etat.varier[e.target.dataset.limite] = +e.target.value; sauver(); afficher(); }
     else if (e.target.id === "voir-placard") { etat.placard = e.target.checked; sauver(); afficher(); }
   });
+  $("fiche").addEventListener("click", e => { if (e.target.id === "fiche") $("fiche").close(); });
   $("recherche").addEventListener("input", e => { etat.recherche = e.target.value.trim(); sauver(); afficher(); });
 
   afficher();
