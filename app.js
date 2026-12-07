@@ -17,6 +17,33 @@
   etat.tirage = etat.tirage.filter(t => parId.has(t.id));
   const sauver = () => localStorage.setItem(CLE, JSON.stringify(etat));
 
+  // ---- Lien de partage : #tirage=AAAA-MM-JJ&r=id.personnes,id.personnes ----
+  const aujourdhui = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  function lienPartage() {
+    const r = etat.tirage.map(t => t.id + "." + t.personnes).join(",");
+    return location.href.split("#")[0] + "#tirage=" + (etat.dateTirage || aujourdhui()) + "&r=" + r;
+  }
+  function dateLisible(iso) {
+    const [a, m, j] = (iso || "").split("-").map(Number);
+    if (!a) return "";
+    return new Date(a, m - 1, j).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  }
+  (function importerLien() {
+    const h = new URLSearchParams(location.hash.slice(1));
+    if (!h.get("r")) return;
+    const tirage = h.get("r").split(",").map(x => { const [id, p] = x.split(".").map(Number); return { id, personnes: Math.max(1, p || etat.personnes) }; })
+      .filter(t => parId.has(t.id)).slice(0, 7);
+    if (tirage.length) {
+      const meme = JSON.stringify(tirage) === JSON.stringify(etat.tirage);
+      etat.tirage = tirage;
+      etat.dateTirage = /^\d{4}-\d{2}-\d{2}$/.test(h.get("tirage") || "") ? h.get("tirage") : null;
+      if (!meme) etat.coches = {};
+      etat.recu = true;
+      sauver();
+    }
+    history.replaceState(null, "", location.pathname + location.search);
+  })();
+
   // ---- Filtres ----
   const sansAccent = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   function correspond(r, sauf) {
@@ -115,7 +142,7 @@
     etat.relache = choisies.length < Math.min(etat.nombre, pool.length);
     for (const r of pool) if (choisies.length < etat.nombre && !choisies.includes(r)) choisies.push(r);
     etat.tirage = choisies.map(r => ({ id: r.id, personnes: etat.personnes }));
-    etat.coches = {};
+    etat.coches = {}; etat.dateTirage = aujourdhui(); etat.recu = false;
     sauver(); afficher();
   }
   function changer(pos) {
@@ -252,6 +279,10 @@
     const resteDispo = filtrees().some(r => !pris0.has(r.id));
     const boutonPlus = etat.tirage.length && etat.tirage.length < 7
       ? `<button type="button" id="plus-une" class="carte plus-une" ${resteDispo ? "" : "disabled"}><span>＋1 recette</span><small>au hasard</small></button>` : "";
+    $("barre-tirage").hidden = !etat.tirage.length;
+    $("date-tirage").textContent = etat.dateTirage
+      ? (etat.recu ? "Tirage partagé du " : "Tirage du ") + dateLisible(etat.dateTirage)
+      : "Tirage en cours";
     $("zone-recettes").innerHTML = etat.tirage.map((t, pos) => {
       const r = parId.get(t.id);
       return `<article class="carte">
@@ -327,6 +358,20 @@
     confirmer(b, "Copié ✓ Colle-le dans une note Keep", 3500);
   }
 
+  async function partagerTirage(b) {
+    if (!etat.tirage.length) return;
+    if (!etat.dateTirage) { etat.dateTirage = aujourdhui(); sauver(); afficher(); }
+    const url = lienPartage();
+    const titre = "Repas du " + dateLisible(etat.dateTirage);
+    const texte = titre + " :\n" + etat.tirage.map(t => "• " + parId.get(t.id).nom + " (" + t.personnes + " pers.)").join("\n");
+    if (navigator.share) {
+      try { await navigator.share({ title: titre, text: texte, url }); return; }
+      catch (err) { if (err.name === "AbortError") return; }
+    }
+    await copierTexte(url);
+    confirmer(b, "Lien copié ✓", 2500);
+  }
+
   // ---- Événements ----
   document.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
@@ -364,6 +409,7 @@
     else if (b.id === "tirer") tirer();
     else if (b.id === "imprimer") window.print();
     else if (b.id === "keep") envoyerKeep(b);
+    else if (b.id === "partager") partagerTirage(b);
     else if (b.id === "copier") copierTexte(texteCourses()).then(() => confirmer(b, "Copié ✓", 1500));
   });
   document.addEventListener("change", e => {

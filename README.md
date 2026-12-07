@@ -38,3 +38,8 @@ respectés), jusqu'à 7.
 Le bouton « 📝 Envoyer vers Keep » ouvre le menu de partage du téléphone avec la liste (un article
 par ligne, articles déjà cochés exclus). Choisir Keep, puis dans la note : ⋮ → « Afficher les cases
 à cocher ». Sur ordinateur (sans menu de partage), la liste est copiée : la coller dans une note Keep.
+
+## Partager le tirage
+« 🔗 Partager le tirage » envoie un lien (menu de partage du téléphone, sinon copié) qui contient
+les recettes, le nombre de personnes et la date du tirage. Ouvert sur un autre appareil, il remplace
+le tirage en cours par celui reçu (« Tirage partagé du … »). Les cases cochées ne sont pas transmises.

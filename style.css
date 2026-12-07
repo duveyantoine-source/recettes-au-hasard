@@ -104,3 +104,8 @@ button.plus-une { border:2px dashed var(--bord); background:transparent; align-i
 button.plus-une small { color:var(--doux); font-weight:400; font-size:.8rem; }
 button.plus-une:hover { border-color:var(--accent); background:#fff; }
 button.plus-une:disabled { opacity:.4; cursor:default; }
+.barre-tirage { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:16px 0 8px; }
+.barre-tirage[hidden] { display:none; }
+#date-tirage { font-weight:600; }
+#date-tirage::first-letter { text-transform:uppercase; }
+@media print { .barre-tirage button { display:none; } }
