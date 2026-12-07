@@ -9,8 +9,9 @@
   const parId = new Map(RECETTES.map(r => [r.id, r]));
 
   // ---- État (sauvegardé dans le navigateur) ----
-  let etat = { nombre: 3, personnes: 3, tirage: [], coches: {}, filtres: { viandes: [], feculents: [], saisons: [], legumes: [] }, recherche: "", placard: true };
+  let etat = { nombre: 3, personnes: 3, tirage: [], coches: {}, filtres: { viandes: [], feculents: [], saisons: [], legumes: [] }, recherche: "", placard: true, varier: { actif: true, soupe: 1, feculent: 2, legume: 2, viande: 0 } };
   try { const s = JSON.parse(localStorage.getItem(CLE)); if (s) etat = Object.assign(etat, s, { filtres: Object.assign(etat.filtres, s.filtres || {}) }); } catch (e) {}
+  etat.varier = Object.assign({ actif: true, soupe: 1, feculent: 2, legume: 2, viande: 0 }, etat.varier || {});
   etat.tirage = etat.tirage.filter(t => parId.has(t.id));
   const sauver = () => localStorage.setItem(CLE, JSON.stringify(etat));
 
@@ -80,14 +81,42 @@
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
     return a;
   }
+  // ---- Variété : limites par soupe, féculent, légume, viande ----
+  const COURANTS = ["Tomate", "Carotte"];           // trop fréquents pour être limités
+  const estSoupe = r => /velout|soupe|leblebi/i.test(r.nom);
+  function categories(r) {
+    const c = [];
+    if (estSoupe(r)) c.push(["soupe", "Soupe"]);
+    r.feculents.forEach(f => c.push(["feculent", f]));
+    r.legumes.filter(l => !COURANTS.includes(l)).forEach(l => c.push(["legume", l]));
+    r.viandes.forEach(v => c.push(["viande", v]));
+    return c;
+  }
+  function compatible(r, choisies) {
+    const v = etat.varier;
+    if (!v.actif) return true;
+    return categories(r).every(([type, val]) => {
+      const max = v[type];
+      if (!max) return true;
+      return choisies.filter(o => categories(o).some(([t2, v2]) => t2 === type && v2 === val)).length < max;
+    });
+  }
   function tirer() {
-    etat.tirage = melanger(filtrees()).slice(0, etat.nombre).map(r => ({ id: r.id, personnes: etat.personnes }));
+    const choisies = [];
+    const pool = melanger(filtrees());
+    for (const r of pool) if (choisies.length < etat.nombre && compatible(r, choisies)) choisies.push(r);
+    etat.relache = choisies.length < Math.min(etat.nombre, pool.length);
+    for (const r of pool) if (choisies.length < etat.nombre && !choisies.includes(r)) choisies.push(r);
+    etat.tirage = choisies.map(r => ({ id: r.id, personnes: etat.personnes }));
     etat.coches = {};
     sauver(); afficher();
   }
   function changer(pos) {
     const pris = new Set(etat.tirage.map(t => t.id));
+    const autres = etat.tirage.filter((_, i) => i !== pos).map(t => parId.get(t.id));
     let libres = filtrees().filter(r => !pris.has(r.id));
+    const varies = libres.filter(r => compatible(r, autres));
+    if (varies.length) libres = varies;
     if (!libres.length) libres = RECETTES.filter(r => !pris.has(r.id));
     if (!libres.length) return;
     etat.tirage[pos].id = libres[Math.floor(Math.random() * libres.length)].id;
@@ -154,6 +183,9 @@
     $("choix-nombre").innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n =>
       `<button type="button" data-n="${n}" class="${n === etat.nombre ? "actif" : ""}">${n}</button>`).join("");
     $("pers-valeur").textContent = etat.personnes;
+    $("varier-actif").checked = etat.varier.actif;
+    document.querySelectorAll("[data-limite]").forEach(sel => { sel.value = String(etat.varier[sel.dataset.limite]); sel.disabled = !etat.varier.actif; });
+    $("varier-detail").hidden = !etat.varier.actif;
     const pool = filtrees().length;
     $("tirer").disabled = !pool;
 
@@ -175,7 +207,8 @@
         </div>
       </article>`;
     }).join("") + (etat.tirage.length && etat.tirage.length < etat.nombre && pool < etat.nombre
-      ? `<p class="vide">Seulement ${pool} recette(s) correspondent aux filtres.</p>` : "");
+      ? `<p class="vide">Seulement ${pool} recette(s) correspondent aux filtres.</p>` : "")
+      + (etat.relache && etat.tirage.length ? `<p class="vide">Pas assez de recettes variées avec ces filtres : certaines limites n'ont pas pu être respectées.</p>` : "");
 
     const liste = filtrees();
     $("titre-parcourir").textContent = "Parcourir les recettes (" + liste.length + ")";
@@ -228,6 +261,8 @@
   });
   document.addEventListener("change", e => {
     if (e.target.dataset.cle) { etat.coches[e.target.dataset.cle] = e.target.checked; sauver(); afficher(); }
+    else if (e.target.id === "varier-actif") { etat.varier.actif = e.target.checked; sauver(); afficher(); }
+    else if (e.target.dataset.limite) { etat.varier[e.target.dataset.limite] = +e.target.value; sauver(); afficher(); }
     else if (e.target.id === "voir-placard") { etat.placard = e.target.checked; sauver(); afficher(); }
   });
   $("recherche").addEventListener("input", e => { etat.recherche = e.target.value.trim(); sauver(); afficher(); });

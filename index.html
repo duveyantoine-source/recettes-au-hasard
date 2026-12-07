@@ -40,6 +40,15 @@
       </div>
     </div>
     <button type="button" id="tirer" class="principal">Tirer au hasard</button>
+    <div class="varier">
+      <label class="petit-choix fort"><input type="checkbox" id="varier-actif"> Varier les repas</label>
+      <div id="varier-detail" class="limites">
+        <label>Soupes : max <select data-limite="soupe"><option value="0">sans limite</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+        <label>Même féculent : max <select data-limite="feculent"><option value="0">sans limite</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+        <label>Même légume : max <select data-limite="legume"><option value="0">sans limite</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+        <label>Même viande : max <select data-limite="viande"><option value="0">sans limite</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+      </div>
+    </div>
   </section>
 
   <section id="zone-recettes" class="recettes"></section>

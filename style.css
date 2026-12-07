@@ -62,3 +62,10 @@ button.lien { border:none; background:none; color:var(--accent); padding:4px; te
 .vide { color:var(--doux); font-style:italic; }
 @media (max-width:600px){ .groupe { grid-template-columns:1fr; } .groupe .label { padding-top:0; } }
 @media print { .filtres, .parcourir { display:none !important; } }
+
+.varier { width:100%; display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; border-top:1px dashed var(--bord); padding-top:12px; }
+.petit-choix.fort { color:var(--texte); font-weight:600; font-size:.95rem; }
+.limites { display:flex; flex-wrap:wrap; gap:8px 16px; font-size:.85rem; color:var(--doux); }
+.limites[hidden] { display:none; }
+.limites select { font:inherit; padding:3px 6px; border:1px solid var(--bord); border-radius:8px; background:#fff; }
+.limites select { width:auto; min-width:0; }
