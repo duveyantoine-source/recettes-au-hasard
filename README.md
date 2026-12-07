@@ -27,7 +27,7 @@ GitHub → Settings → Pages → Deploy from branch → `main` / `(root)`.
 Cliquer sur le nom d'une recette (tirage ou « Parcourir ») ouvre sa fiche : ingrédients aux quantités
 du nombre de personnes choisi, puis les étapes à cocher. La recette passe « En cours » dès la première
 étape cochée et « Réalisée » quand tout est coché (ou avec le bouton). Mémorisé dans le navigateur.
-Les étapes sont lues automatiquement sur les scans, puis relues : 21 fiches mal lues ont été retranscrites
+Les étapes sont lues automatiquement sur les scans, puis relues : 20 fiches mal lues ont été retranscrites
 à la main. De petites fautes peuvent subsister sur les autres.
 
 ## +1 recette
