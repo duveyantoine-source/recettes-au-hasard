@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recettes au hasard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🎲 Recettes au hasard</h1>
+  <p class="sous-titre">Tire tes repas, ajuste les quantités, récupère ta liste de courses.</p>
+</header>
+
+<main>
+  <section class="panneau reglages">
+    <div class="champ">
+      <span class="label">Combien de recettes ?</span>
+      <div id="choix-nombre" class="boutons-nombre"></div>
+    </div>
+    <div class="champ">
+      <span class="label">Personnes par repas</span>
+      <div class="stepper">
+        <button type="button" id="pers-moins" aria-label="Moins de personnes">−</button>
+        <span id="pers-valeur">4</span>
+        <button type="button" id="pers-plus" aria-label="Plus de personnes">+</button>
+      </div>
+    </div>
+    <button type="button" id="tirer" class="principal">Tirer au hasard</button>
+    <p id="info-base" class="petit"></p>
+  </section>
+
+  <section id="zone-recettes" class="recettes"></section>
+
+  <section id="zone-courses" class="panneau courses" hidden>
+    <div class="entete-courses">
+      <h2>🛒 Liste de courses</h2>
+      <div class="actions">
+        <button type="button" id="copier">Copier</button>
+        <button type="button" id="imprimer">Imprimer</button>
+      </div>
+    </div>
+    <div id="liste-courses"></div>
+  </section>
+</main>
+
+<script src="recettes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
