@@ -7,6 +7,11 @@ window.RECETTES = [
   "nom": "Porc au caramel vietnamien",
   "portions": 3,
   "source": "HelloFresh (semaine 04)",
+  "temps": "45-55 min",
+  "tempsMax": 55,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Porc"
   ],
@@ -103,6 +108,11 @@ window.RECETTES = [
   "nom": "Curry indien à la patate douce & épinards",
   "portions": 3,
   "source": "HelloFresh (semaine 19)",
+  "temps": "30-40 min",
+  "tempsMax": 40,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Végétarien"
   ],
@@ -219,6 +229,11 @@ window.RECETTES = [
   "nom": "Chili con carne, potimarron & yaourt",
   "portions": 3,
   "source": "HelloFresh (semaine 03)",
+  "temps": "40-50 min",
+  "tempsMax": 50,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Bœuf"
   ],
@@ -329,6 +344,11 @@ window.RECETTES = [
   "nom": "Saucisse de Toulouse façon rougail épicé",
   "portions": 3,
   "source": "HelloFresh (semaine 26)",
+  "temps": "35-45 min",
+  "tempsMax": 45,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Porc"
   ],
@@ -444,6 +464,11 @@ window.RECETTES = [
   "nom": "Poulet mariné façon butter chicken indien",
   "portions": 3,
   "source": "HelloFresh (semaine 19)",
+  "temps": "35-45 min",
+  "tempsMax": 45,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Poulet"
   ],
@@ -566,6 +591,11 @@ window.RECETTES = [
   "nom": "Poulet à la crème de poireau & muscade",
   "portions": 2,
   "source": "HelloFresh (semaine 16)",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Poulet"
   ],
@@ -648,6 +678,11 @@ window.RECETTES = [
   "nom": "Curry rouge de bœuf à la thaï",
   "portions": 3,
   "source": "HelloFresh (semaine 08)",
+  "temps": "45-60 min",
+  "tempsMax": 60,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Bœuf"
   ],
@@ -741,6 +776,11 @@ window.RECETTES = [
   "nom": "Mafé revisité au poulet & cacahuètes",
   "portions": 3,
   "source": "HelloFresh (semaine 50)",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Poulet"
   ],
@@ -849,6 +889,11 @@ window.RECETTES = [
   "nom": "Poulet mariné à la mexicaine & poivron rôti",
   "portions": 3,
   "source": "HelloFresh (semaine 24)",
+  "temps": "40-50 min",
+  "tempsMax": 50,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Poulet"
   ],
@@ -938,6 +983,11 @@ window.RECETTES = [
   "nom": "Pollo asado : poulet grillé & riz à la mexicaine",
   "portions": 3,
   "source": "HelloFresh (semaine 25)",
+  "temps": "45-55 min",
+  "tempsMax": 55,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Poulet"
   ],
@@ -1026,6 +1076,11 @@ window.RECETTES = [
   "nom": "Dinde tikka masala & sauce yaourt",
   "portions": 3,
   "source": "HelloFresh (semaine 18)",
+  "temps": "45-60 min",
+  "tempsMax": 60,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Dinde"
   ],
@@ -1133,6 +1188,11 @@ window.RECETTES = [
   "nom": "Curry vert thaï au poulet & courgette",
   "portions": 3,
   "source": "HelloFresh (semaine 21)",
+  "temps": "35-50 min",
+  "tempsMax": 50,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Poulet"
   ],
@@ -1232,6 +1292,11 @@ window.RECETTES = [
   "nom": "Curry de courgette & coco à l'indienne",
   "portions": 3,
   "source": "HelloFresh (semaine 23)",
+  "temps": "35-50 min",
+  "tempsMax": 50,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Végétarien"
   ],
@@ -1327,6 +1392,11 @@ window.RECETTES = [
   "nom": "Carnitas bowl : bœuf effiloché & pico de gallo",
   "portions": 3,
   "source": "HelloFresh (semaine 30)",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Bœuf"
   ],
@@ -1410,6 +1480,11 @@ window.RECETTES = [
   "nom": "Pullao indien & samossas aux légumes",
   "portions": 3,
   "source": "HelloFresh (semaine 23)",
+  "temps": "35-50 min",
+  "tempsMax": 50,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Végétarien"
   ],
@@ -1519,6 +1594,11 @@ window.RECETTES = [
   "nom": "Aiguillettes de poulet façon teriyaki",
   "portions": 3,
   "source": "HelloFresh (semaine 41)",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Poulet"
   ],
@@ -1620,6 +1700,11 @@ window.RECETTES = [
   "nom": "Nasi Goreng : riz indonésien au poulet",
   "portions": 3,
   "source": "HelloFresh (semaine 19)",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Poulet"
   ],
@@ -1722,6 +1807,11 @@ window.RECETTES = [
   "nom": "Poulet au curry vert & coco façon thaï",
   "portions": 3,
   "source": "HelloFresh (semaine 35)",
+  "temps": "35-50 min",
+  "tempsMax": 50,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Poulet"
   ],
@@ -1815,6 +1905,11 @@ window.RECETTES = [
   "nom": "Curry thaï au poulet",
   "portions": 3,
   "source": "HelloFresh (semaine 03)",
+  "temps": "35-50 min",
+  "tempsMax": 50,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Poulet"
   ],
@@ -1914,6 +2009,11 @@ window.RECETTES = [
   "nom": "Gyudon : bowl de bœuf à la japonaise",
   "portions": 3,
   "source": "HelloFresh (semaine 10)",
+  "temps": "30-40 min",
+  "tempsMax": 40,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Bœuf"
   ],
@@ -2003,6 +2103,11 @@ window.RECETTES = [
   "nom": "Porc sauce moutarde & champignons de Paris",
   "portions": 3,
   "source": "HelloFresh (semaine 06)",
+  "temps": "35-50 min",
+  "tempsMax": 50,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Porc"
   ],
@@ -2094,6 +2199,11 @@ window.RECETTES = [
   "nom": "Curry vert thaï au poulet & poireau",
   "portions": 3,
   "source": "HelloFresh (semaine 02)",
+  "temps": "35-50 min",
+  "tempsMax": 50,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Poulet"
   ],
@@ -2193,6 +2303,11 @@ window.RECETTES = [
   "nom": "Riz sauté Tex-Mex au chorizo",
   "portions": 3,
   "source": "HelloFresh (semaine 37)",
+  "temps": "30-40 min",
+  "tempsMax": 40,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Porc"
   ],
@@ -2289,6 +2404,11 @@ window.RECETTES = [
   "nom": "Risotto frenchy poulet poêlé & champignons",
   "portions": 3,
   "source": "HelloFresh (semaine 52)",
+  "temps": "45-60 min",
+  "tempsMax": 60,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Poulet"
   ],
@@ -2378,6 +2498,11 @@ window.RECETTES = [
   "nom": "Arroz atollado : risotto porc & chorizo",
   "portions": 3,
   "source": "HelloFresh (semaine 26)",
+  "temps": "40-55 min",
+  "tempsMax": 55,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Porc"
   ],
@@ -2461,6 +2586,11 @@ window.RECETTES = [
   "nom": "Boulgour façon pilaf, chèvre & courgettes",
   "portions": 3,
   "source": "HelloFresh (semaine 18)",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Végétarien"
   ],
@@ -2564,6 +2694,11 @@ window.RECETTES = [
   "nom": "Freekeh crémeux au chorizo & persil",
   "portions": 3,
   "source": "HelloFresh (semaine 35)",
+  "temps": "45-55 min",
+  "tempsMax": 55,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Porc"
   ],
@@ -2654,6 +2789,11 @@ window.RECETTES = [
   "nom": "Porc à la harissa, aubergine & freekeh",
   "portions": 3,
   "source": "HelloFresh (semaine 21)",
+  "temps": "30-40 min",
+  "tempsMax": 40,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Porc"
   ],
@@ -2750,6 +2890,11 @@ window.RECETTES = [
   "nom": "Boulettes de porc & couscous perlé",
   "portions": 3,
   "source": "HelloFresh (semaine 07)",
+  "temps": "40-50 min",
+  "tempsMax": 50,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Porc"
   ],
@@ -2858,6 +3003,11 @@ window.RECETTES = [
   "nom": "Place au BBQ : merguez de bœuf & tomates",
   "portions": 3,
   "source": "HelloFresh (semaine 25)",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Bœuf"
   ],
@@ -2953,6 +3103,11 @@ window.RECETTES = [
   "nom": "Risotto de couscous perlé maxi-gourmand",
   "portions": 3,
   "source": "HelloFresh (semaine 28)",
+  "temps": "45-55 min",
+  "tempsMax": 55,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Végétarien"
   ],
@@ -3054,6 +3209,11 @@ window.RECETTES = [
   "nom": "Boulettes de porc épicées & couscous perlé",
   "portions": 3,
   "source": "HelloFresh (semaine 21)",
+  "temps": "40-50 min",
+  "tempsMax": 50,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Porc"
   ],
@@ -3169,6 +3329,11 @@ window.RECETTES = [
   "nom": "Couscous perlé d'été, burrata & gremolata",
   "portions": 3,
   "source": "HelloFresh (semaine 35)",
+  "temps": "40-50 min",
+  "tempsMax": 50,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Végétarien"
   ],
@@ -3279,6 +3444,11 @@ window.RECETTES = [
   "nom": "Dinde grillée & couscous perlé au curry",
   "portions": 3,
   "source": "HelloFresh (semaine 37)",
+  "temps": "35-45 min",
+  "tempsMax": 45,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Dinde"
   ],
@@ -3375,6 +3545,11 @@ window.RECETTES = [
   "nom": "Aubergine braisée, harissa & merguez",
   "portions": 3,
   "source": "HelloFresh (semaine 37)",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Bœuf"
   ],
@@ -3477,6 +3652,11 @@ window.RECETTES = [
   "nom": "Keftas de bœuf & sauce yaourt",
   "portions": 3,
   "source": "HelloFresh (semaine 29)",
+  "temps": "40-50 min",
+  "tempsMax": 50,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Bœuf"
   ],
@@ -3586,6 +3766,11 @@ window.RECETTES = [
   "nom": "Tajine de kefta au bœuf & semoule",
   "portions": 3,
   "source": "HelloFresh",
+  "temps": "35-45 min",
+  "tempsMax": 45,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Bœuf"
   ],
@@ -3689,6 +3874,11 @@ window.RECETTES = [
   "nom": "Tikka bowl express : dinde & semoule",
   "portions": 3,
   "source": "HelloFresh (semaine 17)",
+  "temps": "15-25 min",
+  "tempsMax": 25,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Dinde"
   ],
@@ -3783,6 +3973,11 @@ window.RECETTES = [
   "nom": "Orzo à l'espagnole au poulet & chorizo",
   "portions": 3,
   "source": "HelloFresh (semaine 42)",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Porc",
    "Poulet"
@@ -3886,6 +4081,11 @@ window.RECETTES = [
   "nom": "Orzotto crémeux forestier & graines de courge",
   "portions": 3,
   "source": "HelloFresh (semaine 48)",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Végétarien"
   ],
@@ -3962,6 +4162,11 @@ window.RECETTES = [
   "nom": "Orzo & bœuf haché en sauce pomodoro",
   "portions": 3,
   "source": "HelloFresh (semaine 50)",
+  "temps": "30-40 min",
+  "tempsMax": 40,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Bœuf"
   ],
@@ -4051,6 +4256,11 @@ window.RECETTES = [
   "nom": "Poulet croustillant façon parmigiana",
   "portions": 3,
   "source": "HelloFresh (semaine 29)",
+  "temps": "45-55 min",
+  "tempsMax": 55,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Poulet"
   ],
@@ -4174,6 +4384,11 @@ window.RECETTES = [
   "nom": "One Pot : orzo, poulet & fromage frais",
   "portions": 3,
   "source": "HelloFresh (semaine 35)",
+  "temps": "35-45 min",
+  "tempsMax": 45,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Poulet"
   ],
@@ -4275,6 +4490,11 @@ window.RECETTES = [
   "nom": "Udon aux boulettes de porc & pak choï",
   "portions": 3,
   "source": "HelloFresh",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Porc"
   ],
@@ -4377,6 +4597,11 @@ window.RECETTES = [
   "nom": "Nouilles sautées au porc haché & cacahuètes",
   "portions": 2,
   "source": "HelloFresh",
+  "temps": "30-40 min",
+  "tempsMax": 40,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Porc"
   ],
@@ -4471,6 +4696,11 @@ window.RECETTES = [
   "nom": "Nouilles de riz & poulet façon curry",
   "portions": 3,
   "source": "HelloFresh (semaine 07)",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Poulet"
   ],
@@ -4565,6 +4795,11 @@ window.RECETTES = [
   "nom": "Udon sautées à la dinde & sauce sucrée",
   "portions": 3,
   "source": "HelloFresh (semaine 11)",
+  "temps": "20-30 min",
+  "tempsMax": 30,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Dinde"
   ],
@@ -4660,6 +4895,11 @@ window.RECETTES = [
   "nom": "Nouilles udon minute au porc & carotte",
   "portions": 3,
   "source": "HelloFresh",
+  "temps": "15-25 min",
+  "tempsMax": 25,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Porc"
   ],
@@ -4760,6 +5000,11 @@ window.RECETTES = [
   "nom": "Nouilles de riz express au porc effiloché",
   "portions": 3,
   "source": "HelloFresh (semaine 11)",
+  "temps": "15-25 min",
+  "tempsMax": 25,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Porc"
   ],
@@ -4855,6 +5100,11 @@ window.RECETTES = [
   "nom": "Wok peps de nouilles, poulet & cajous",
   "portions": 3,
   "source": "HelloFresh (semaine 04)",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Poulet"
   ],
@@ -4948,6 +5198,11 @@ window.RECETTES = [
   "nom": "Nouilles au portobello & sauce façon satay",
   "portions": 3,
   "source": "HelloFresh",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Végétarien"
   ],
@@ -5043,6 +5298,11 @@ window.RECETTES = [
   "nom": "Wok de nouilles complètes portobello & pak choï",
   "portions": 3,
   "source": "HelloFresh (semaine 15)",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Végétarien"
   ],
@@ -5151,6 +5411,11 @@ window.RECETTES = [
   "nom": "Nouilles au bœuf haché façon Dan Dan",
   "portions": 3,
   "source": "HelloFresh (semaine 49)",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Bœuf"
   ],
@@ -5258,6 +5523,11 @@ window.RECETTES = [
   "nom": "Wok de nouilles bœuf haché & légumes sautés",
   "portions": 3,
   "source": "HelloFresh (semaine 47)",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Bœuf"
   ],
@@ -5372,6 +5642,11 @@ window.RECETTES = [
   "nom": "Curry de dinde, gingembre & oignon nouveau",
   "portions": 3,
   "source": "HelloFresh (semaine 34)",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Dinde"
   ],
@@ -5454,6 +5729,11 @@ window.RECETTES = [
   "nom": "Wok de nouilles sautées au porc haché",
   "portions": 3,
   "source": "HelloFresh (semaine 23)",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Porc"
   ],
@@ -5548,6 +5828,11 @@ window.RECETTES = [
   "nom": "Fusilli complets épinards, miso & portobellos",
   "portions": 3,
   "source": "HelloFresh (semaine 15)",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Végétarien"
   ],
@@ -5643,6 +5928,11 @@ window.RECETTES = [
   "nom": "Conchiglie à la forestière",
   "portions": 3,
   "source": "HelloFresh (semaine 11)",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Végétarien"
   ],
@@ -5732,6 +6022,11 @@ window.RECETTES = [
   "nom": "Fusilli complets, boulettes de porc & piri-piri",
   "portions": 3,
   "source": "HelloFresh (semaine 23)",
+  "temps": "40-50 min",
+  "tempsMax": 50,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Porc"
   ],
@@ -5849,6 +6144,11 @@ window.RECETTES = [
   "nom": "Manti turcs revisités : pâtes au bœuf & menthe",
   "portions": 3,
   "source": "HelloFresh (semaine 42)",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Bœuf"
   ],
@@ -5944,6 +6244,11 @@ window.RECETTES = [
   "nom": "Spaghetti complets au porc effiloché & tomate",
   "portions": 3,
   "source": "HelloFresh (semaine 20)",
+  "temps": "35-45 min",
+  "tempsMax": 45,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Porc"
   ],
@@ -6047,6 +6352,11 @@ window.RECETTES = [
   "nom": "Tagliatelle fraîches alla salsiccia de porc",
   "portions": 3,
   "source": "HelloFresh (semaine 06)",
+  "temps": "30-40 min",
+  "tempsMax": 40,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Porc"
   ],
@@ -6142,6 +6452,11 @@ window.RECETTES = [
   "nom": "Spaghetti, tomates cerises & jambon sec",
   "portions": 3,
   "source": "HelloFresh (semaine 34)",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Porc"
   ],
@@ -6204,6 +6519,11 @@ window.RECETTES = [
   "nom": "Les fameuses pâtes carbo à la française",
   "portions": 3,
   "source": "HelloFresh (semaine 51)",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Porc"
   ],
@@ -6297,6 +6617,11 @@ window.RECETTES = [
   "nom": "Nos incontournables spaghetti poireaux-lardons",
   "portions": 2,
   "source": "HelloFresh (semaine 19)",
+  "temps": "20-25 min",
+  "tempsMax": 25,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Porc"
   ],
@@ -6360,6 +6685,11 @@ window.RECETTES = [
   "nom": "Fusilli complets au poulet & poireau",
   "portions": 3,
   "source": "HelloFresh",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Poulet"
   ],
@@ -6437,6 +6767,11 @@ window.RECETTES = [
   "nom": "Nouilles XL façon biang biang",
   "portions": 3,
   "source": "HelloFresh (semaine 14)",
+  "temps": "30-40 min",
+  "tempsMax": 40,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Végétarien"
   ],
@@ -6552,6 +6887,11 @@ window.RECETTES = [
   "nom": "Linguine au chorizo & crème d'avoine",
   "portions": 3,
   "source": "HelloFresh (semaine 48)",
+  "temps": "20-25 min",
+  "tempsMax": 25,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Porc"
   ],
@@ -6640,6 +6980,11 @@ window.RECETTES = [
   "nom": "Spaghetti au poireau & lardons",
   "portions": 3,
   "source": "HelloFresh (semaine 50)",
+  "temps": "20-25 min",
+  "tempsMax": 25,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Porc"
   ],
@@ -6703,6 +7048,11 @@ window.RECETTES = [
   "nom": "Rigatoni aux épinards, miso & champignons",
   "portions": 2,
   "source": "HelloFresh (semaine 17)",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Végétarien"
   ],
@@ -6792,6 +7142,11 @@ window.RECETTES = [
   "nom": "Le PPB : Pulled Pork Burger & frites de patate douce",
   "portions": 3,
   "source": "HelloFresh",
+  "temps": "45-60 min",
+  "tempsMax": 60,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Porc"
   ],
@@ -6896,6 +7251,11 @@ window.RECETTES = [
   "nom": "Le Saloon Burger au poulet pané",
   "portions": 3,
   "source": "HelloFresh (semaine 01)",
+  "temps": "35-50 min",
+  "tempsMax": 50,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Poulet"
   ],
@@ -7028,6 +7388,11 @@ window.RECETTES = [
   "nom": "L'Ultimate Burger : tomme & oignons confits",
   "portions": 3,
   "source": "HelloFresh (semaine 48)",
+  "temps": "30-40 min",
+  "tempsMax": 40,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Bœuf"
   ],
@@ -7124,6 +7489,11 @@ window.RECETTES = [
   "nom": "Stadium Burger au bœuf & sauce mayo-basilic",
   "portions": 3,
   "source": "HelloFresh (semaine 25)",
+  "temps": "45-55 min",
+  "tempsMax": 55,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Bœuf"
   ],
@@ -7213,6 +7583,11 @@ window.RECETTES = [
   "nom": "Burger de bœuf au zaatar & mayo persillée",
   "portions": 3,
   "source": "HelloFresh (semaine 43)",
+  "temps": "40-55 min",
+  "tempsMax": 55,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Bœuf"
   ],
@@ -7301,6 +7676,11 @@ window.RECETTES = [
   "nom": "Burger au poulet effiloché sauce BBQ",
   "portions": 3,
   "source": "HelloFresh (semaine 06)",
+  "temps": "35-50 min",
+  "tempsMax": 50,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Poulet"
   ],
@@ -7405,6 +7785,11 @@ window.RECETTES = [
   "nom": "Burger de bœuf, chutney d'oignons & gouda",
   "portions": 3,
   "source": "HelloFresh",
+  "temps": "45-55 min",
+  "tempsMax": 55,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Bœuf"
   ],
@@ -7493,6 +7878,11 @@ window.RECETTES = [
   "nom": "Velouté pour avoir la patate (douce) !",
   "portions": 3,
   "source": "HelloFresh (semaine 12)",
+  "temps": "35-50 min",
+  "tempsMax": 50,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Végétarien"
   ],
@@ -7577,6 +7967,11 @@ window.RECETTES = [
   "nom": "Soupe solaire patate douce, coco & masala",
   "portions": 3,
   "source": "HelloFresh (semaine 50)",
+  "temps": "40-55 min",
+  "tempsMax": 55,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Végétarien"
   ],
@@ -7673,6 +8068,11 @@ window.RECETTES = [
   "nom": "Velouté de panais, coco & noisettes",
   "portions": 3,
   "source": "HelloFresh (semaine 48)",
+  "temps": "35-50 min",
+  "tempsMax": 50,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Végétarien"
   ],
@@ -7769,6 +8169,11 @@ window.RECETTES = [
   "nom": "Leblebi : soupe de pois chiches tunisienne",
   "portions": 3,
   "source": "HelloFresh (semaine 06)",
+  "temps": "45-60 min",
+  "tempsMax": 60,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Végétarien"
   ],
@@ -7871,6 +8276,11 @@ window.RECETTES = [
   "nom": "Velouté au potimarron, persil & granola maison",
   "portions": 3,
   "source": "HelloFresh",
+  "temps": "55-65 min",
+  "tempsMax": 65,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Végétarien"
   ],
@@ -7973,6 +8383,11 @@ window.RECETTES = [
   "nom": "Velouté tomates & coco à la thaï",
   "portions": 3,
   "source": "HelloFresh",
+  "temps": "40-50 min",
+  "tempsMax": 50,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Végétarien"
   ],
@@ -8068,6 +8483,11 @@ window.RECETTES = [
   "nom": "Bœuf & haricots noirs mijotés à la texane",
   "portions": 3,
   "source": "HelloFresh (semaine 50)",
+  "temps": "25-35 min",
+  "tempsMax": 35,
+  "rapidite": [
+   "≤ 35 min"
+  ],
   "viandes": [
    "Bœuf"
   ],
@@ -8165,6 +8585,11 @@ window.RECETTES = [
   "nom": "Chakchouka aux légumes du soleil & merguez",
   "portions": 3,
   "source": "HelloFresh (semaine 26)",
+  "temps": "35-50 min",
+  "tempsMax": 50,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Bœuf"
   ],
@@ -8268,6 +8693,11 @@ window.RECETTES = [
   "nom": "Mijoté de patate douce, coco & masala",
   "portions": 3,
   "source": "HelloFresh (semaine 07)",
+  "temps": "40-50 min",
+  "tempsMax": 50,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Végétarien"
   ],
@@ -8364,6 +8794,11 @@ window.RECETTES = [
   "nom": "Polpette des Pouilles : boulettes de bœuf & purée",
   "portions": 3,
   "source": "HelloFresh (semaine 14)",
+  "temps": "35-45 min",
+  "tempsMax": 45,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Bœuf"
   ],
@@ -8474,6 +8909,11 @@ window.RECETTES = [
   "nom": "Retour en douceur : curry jaune de dinde",
   "portions": 3,
   "source": "HelloFresh (semaine 35)",
+  "temps": "45-55 min",
+  "tempsMax": 55,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Dinde"
   ],
@@ -8568,6 +9008,11 @@ window.RECETTES = [
   "nom": "Saucisse-lentilles façon petit salé du comptoir",
   "portions": 3,
   "source": "HelloFresh (semaine 04)",
+  "temps": "60-70 min",
+  "tempsMax": 70,
+  "rapidite": [
+   "Plus de 35 min"
+  ],
   "viandes": [
    "Porc"
   ],

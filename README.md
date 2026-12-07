@@ -1,13 +1,15 @@
 # Recettes au hasard
 
 Petite app web (HTML/JS, sans serveur) pour la base de 89 recettes HelloFresh :
-- filtre par **viande** (bœuf, porc, poulet, dinde, végétarien), **féculent** (riz, pâtes, nouilles, semoule…),
+- affiche le temps « à table dans » de chaque fiche ; filtre par **temps** (≤ 35 min ou plus),
+  par **viande** (bœuf, porc, poulet, dinde, végétarien), **féculent** (riz, pâtes, nouilles, semoule…),
   **saison** et **légume**, plus une recherche libre ;
 - tire au hasard 1 à 7 recettes (une par jour) parmi les recettes filtrées, sans doublon ;
   bouton 🔄 pour changer une recette, ✕ pour la retirer, ou « Parcourir » pour en choisir une à la main ;
 - ajuste les quantités selon le nombre de personnes (global ou par recette) ;
 - option « Varier les repas » (activée par défaut) : au plus 1 soupe, 2 recettes du même féculent et
-  2 recettes avec le même légume par tirage (tomate et carotte exclues, trop fréquentes) ; réglable ;
+  2 recettes avec le même légume par tirage (tomate et carotte exclues, trop fréquentes),
+  et un nombre minimum de recettes rapides (≤ 35 min) ; réglable ;
 - génère une liste de courses fusionnée, classée par rayon, à cocher, copier ou imprimer.
   Les ingrédients « à ajouter vous-même » des fiches sont regroupés dans « Placard (à vérifier) ».
 

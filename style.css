@@ -69,3 +69,4 @@ button.lien { border:none; background:none; color:var(--accent); padding:4px; te
 .limites[hidden] { display:none; }
 .limites select { font:inherit; padding:3px 6px; border:1px solid var(--bord); border-radius:8px; background:#fff; }
 .limites select { width:auto; min-width:0; }
+.tag.temps { background:#fde8df; color:#a8401c; font-weight:600; }

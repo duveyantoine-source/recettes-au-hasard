@@ -3,15 +3,16 @@
   const RECETTES = window.RECETTES || [];
   const JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
   const ORDRE_RAYONS = ["Fruits et légumes", "Boucherie / Poisson", "Crèmerie / Fromages", "Frais (traiteur)", "Boulangerie", "Épicerie", "Surgelés", "Autre", "Placard"];
-  const GROUPES = ["viandes", "feculents", "saisons", "legumes"];
+  const GROUPES = ["rapidite", "viandes", "feculents", "saisons", "legumes"];
   const ORDRE_SAISONS = ["Printemps", "Été", "Automne", "Hiver"];
   const CLE = "recettes-au-hasard-v2";
   const parId = new Map(RECETTES.map(r => [r.id, r]));
 
   // ---- État (sauvegardé dans le navigateur) ----
-  let etat = { nombre: 3, personnes: 3, tirage: [], coches: {}, filtres: { viandes: [], feculents: [], saisons: [], legumes: [] }, recherche: "", placard: true, varier: { actif: true, soupe: 1, feculent: 2, legume: 2, viande: 0 } };
+  let etat = { nombre: 3, personnes: 3, tirage: [], coches: {}, filtres: { rapidite: [], viandes: [], feculents: [], saisons: [], legumes: [] }, recherche: "", placard: true, varier: { actif: true, soupe: 1, feculent: 2, legume: 2, viande: 0, rapides: 0 } };
   try { const s = JSON.parse(localStorage.getItem(CLE)); if (s) etat = Object.assign(etat, s, { filtres: Object.assign(etat.filtres, s.filtres || {}) }); } catch (e) {}
-  etat.varier = Object.assign({ actif: true, soupe: 1, feculent: 2, legume: 2, viande: 0 }, etat.varier || {});
+  etat.varier = Object.assign({ actif: true, soupe: 1, feculent: 2, legume: 2, viande: 0, rapides: 0 }, etat.varier || {});
+  etat.filtres.rapidite = etat.filtres.rapidite || [];
   etat.tirage = etat.tirage.filter(t => parId.has(t.id));
   const sauver = () => localStorage.setItem(CLE, JSON.stringify(etat));
 
@@ -104,7 +105,12 @@
   function tirer() {
     const choisies = [];
     const pool = melanger(filtrees());
-    for (const r of pool) if (choisies.length < etat.nombre && compatible(r, choisies)) choisies.push(r);
+    const rapide = r => r.tempsMax <= 35;
+    const nbRapides = etat.varier.actif ? Math.min(etat.varier.rapides, etat.nombre) : 0;
+    for (const r of pool) if (choisies.length < nbRapides && rapide(r) && compatible(r, choisies)) choisies.push(r);
+    for (const r of pool) if (choisies.length < etat.nombre && !choisies.includes(r) && compatible(r, choisies)
+      && (choisies.filter(rapide).length >= nbRapides || rapide(r))) choisies.push(r);
+    for (const r of pool) if (choisies.length < etat.nombre && !choisies.includes(r) && compatible(r, choisies)) choisies.push(r);
     etat.relache = choisies.length < Math.min(etat.nombre, pool.length);
     for (const r of pool) if (choisies.length < etat.nombre && !choisies.includes(r)) choisies.push(r);
     etat.tirage = choisies.map(r => ({ id: r.id, personnes: etat.personnes }));
@@ -115,7 +121,11 @@
     const pris = new Set(etat.tirage.map(t => t.id));
     const autres = etat.tirage.filter((_, i) => i !== pos).map(t => parId.get(t.id));
     let libres = filtrees().filter(r => !pris.has(r.id));
-    const varies = libres.filter(r => compatible(r, autres));
+    let varies = libres.filter(r => compatible(r, autres));
+    const ancienne = parId.get(etat.tirage[pos].id);
+    if (etat.varier.actif && ancienne.tempsMax <= 35 && autres.filter(r => r.tempsMax <= 35).length < etat.varier.rapides) {
+      const rapides = varies.filter(r => r.tempsMax <= 35); if (rapides.length) varies = rapides;
+    }
     if (varies.length) libres = varies;
     if (!libres.length) libres = RECETTES.filter(r => !pris.has(r.id));
     if (!libres.length) return;
@@ -160,7 +170,7 @@
   // ---- Affichage ----
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const tags = r => `<div class="tags">${[...r.viandes, ...r.feculents, ...r.saisons].map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>`;
+  const tags = r => `<div class="tags"><span class="tag temps">⏱ ${esc(r.temps)}</span>${[...r.viandes, ...r.feculents, ...r.saisons].map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>`;
 
   function afficherFiltres() {
     document.querySelectorAll(".puces").forEach(div => {
