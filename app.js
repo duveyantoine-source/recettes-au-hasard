@@ -133,6 +133,19 @@
     etat.tirage[pos].id = libres[Math.floor(Math.random() * libres.length)].id;
     sauver(); afficher();
   }
+  function ajouterHasard() {
+    if (etat.tirage.length >= 7) return;
+    const choisies = etat.tirage.map(t => parId.get(t.id));
+    const pris = new Set(choisies.map(r => r.id));
+    let libres = filtrees().filter(r => !pris.has(r.id));
+    const varies = libres.filter(r => compatible(r, choisies));
+    if (varies.length) libres = varies;
+    if (!libres.length) return;
+    const r = libres[Math.floor(Math.random() * libres.length)];
+    etat.tirage.push({ id: r.id, personnes: etat.personnes });
+    etat.nombre = Math.max(etat.nombre, etat.tirage.length);
+    sauver(); afficher();
+  }
   function ajouter(id) {
     if (etat.tirage.some(t => t.id === id) || etat.tirage.length >= 7) return;
     etat.tirage.push({ id, personnes: etat.personnes });
@@ -235,6 +248,10 @@
     const pool = filtrees().length;
     $("tirer").disabled = !pool;
 
+    const pris0 = new Set(etat.tirage.map(t => t.id));
+    const resteDispo = filtrees().some(r => !pris0.has(r.id));
+    const boutonPlus = etat.tirage.length && etat.tirage.length < 7
+      ? `<button type="button" id="plus-une" class="carte plus-une" ${resteDispo ? "" : "disabled"}><span>＋1 recette</span><small>au hasard</small></button>` : "";
     $("zone-recettes").innerHTML = etat.tirage.map((t, pos) => {
       const r = parId.get(t.id);
       return `<article class="carte">
@@ -253,7 +270,7 @@
           <button type="button" data-retirer="${pos}" title="Retirer">✕</button>
         </div>
       </article>`;
-    }).join("") + (etat.tirage.length && etat.tirage.length < etat.nombre && pool < etat.nombre
+    }).join("") + boutonPlus + (etat.tirage.length && etat.tirage.length < etat.nombre && pool < etat.nombre
       ? `<p class="vide">Seulement ${pool} recette(s) correspondent aux filtres.</p>` : "")
       + (etat.relache && etat.tirage.length ? `<p class="vide">Pas assez de recettes variées avec ces filtres : certaines limites n'ont pas pu être respectées.</p>` : "");
 
@@ -313,6 +330,7 @@
       else { etat.faites[fiche.id] = Date.now(); delete etat.etapes[fiche.id]; }
       sauver(); afficher(); afficherFiche();
     }
+    else if (b.id === "plus-une") ajouterHasard();
     else if (b.id === "tirer") tirer();
     else if (b.id === "imprimer") window.print();
     else if (b.id === "copier") {

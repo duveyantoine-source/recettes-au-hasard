@@ -98,3 +98,8 @@ dialog h3 { margin:16px 0 8px; font-size:1rem; }
 .fiche-bas { display:flex; justify-content:space-between; align-items:center; margin-top:16px; gap:10px; flex-wrap:wrap; }
 .fiche-bas .principal { margin-left:auto; }
 @media (max-width:600px){ .fiche-ingredients { columns:1; } dialog#fiche { padding:14px; } }
+
+button.plus-une { border:2px dashed var(--bord); background:transparent; align-items:center; justify-content:center; min-height:160px; color:var(--accent); font-weight:700; font-size:1.1rem; cursor:pointer; }
+button.plus-une small { color:var(--doux); font-weight:400; font-size:.8rem; }
+button.plus-une:hover { border-color:var(--accent); background:#fff; }
+button.plus-une:disabled { opacity:.4; cursor:default; }
