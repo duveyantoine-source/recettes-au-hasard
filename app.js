@@ -2,17 +2,49 @@
   "use strict";
   const RECETTES = window.RECETTES || [];
   const JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
-  const ORDRE_RAYONS = ["Fruits et légumes", "Boucherie / Poisson", "Crèmerie", "Boulangerie", "Épicerie", "Surgelés", "Autre"];
-  const CLE = "recettes-au-hasard-v1";
+  const ORDRE_RAYONS = ["Fruits et légumes", "Boucherie / Poisson", "Crèmerie / Fromages", "Frais (traiteur)", "Boulangerie", "Épicerie", "Surgelés", "Autre", "Placard"];
+  const GROUPES = ["viandes", "feculents", "saisons", "legumes"];
+  const ORDRE_SAISONS = ["Printemps", "Été", "Automne", "Hiver"];
+  const CLE = "recettes-au-hasard-v2";
+  const parId = new Map(RECETTES.map(r => [r.id, r]));
 
   // ---- État (sauvegardé dans le navigateur) ----
-  let etat = { nombre: 3, personnes: 4, tirage: [], coches: {} };
-  try { Object.assign(etat, JSON.parse(localStorage.getItem(CLE)) || {}); } catch (e) {}
-  etat.tirage = etat.tirage.filter(t => RECETTES[t.index]);
+  let etat = { nombre: 3, personnes: 3, tirage: [], coches: {}, filtres: { viandes: [], feculents: [], saisons: [], legumes: [] }, recherche: "", placard: true };
+  try { const s = JSON.parse(localStorage.getItem(CLE)); if (s) etat = Object.assign(etat, s, { filtres: Object.assign(etat.filtres, s.filtres || {}) }); } catch (e) {}
+  etat.tirage = etat.tirage.filter(t => parId.has(t.id));
   const sauver = () => localStorage.setItem(CLE, JSON.stringify(etat));
 
-  // ---- Unités : on ramène g/kg en g et ml/cl/l en ml pour pouvoir additionner ----
-  const CONV = { g: ["g", 1], kg: ["g", 1000], mg: ["g", 0.001], ml: ["ml", 1], cl: ["ml", 10], dl: ["ml", 100], l: ["ml", 1000] };
+  // ---- Filtres ----
+  const sansAccent = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  function correspond(r, sauf) {
+    for (const g of GROUPES) {
+      if (g === sauf) continue;
+      const choix = etat.filtres[g];
+      if (!choix.length) continue;
+      const valeurs = r[g] || [];
+      if (g === "saisons" && valeurs.includes("Toute l'année")) continue;
+      if (!choix.some(c => valeurs.includes(c))) return false;
+    }
+    if (etat.recherche && sauf !== "recherche") {
+      const q = sansAccent(etat.recherche);
+      const texte = sansAccent(r.nom + " " + r.ingredients.map(i => i.nom).join(" "));
+      if (!q.split(/\s+/).every(m => texte.includes(m))) return false;
+    }
+    return true;
+  }
+  const filtrees = () => RECETTES.filter(r => correspond(r));
+  function valeursGroupe(g) {
+    const compte = new Map();
+    RECETTES.forEach(r => (r[g] || []).forEach(v => compte.set(v, (compte.get(v) || 0) + 1)));
+    let vals = [...compte.keys()].filter(v => v !== "Toute l'année");
+    if (g === "saisons") vals = ORDRE_SAISONS.filter(s => vals.includes(s));
+    else if (g === "legumes") vals.sort((a, b) => compte.get(b) - compte.get(a));
+    else vals.sort((a, b) => compte.get(b) - compte.get(a));
+    return vals;
+  }
+
+  // ---- Unités ----
+  const CONV = { g: ["g", 1], kg: ["g", 1000], ml: ["ml", 1], cl: ["ml", 10], dl: ["ml", 100], l: ["ml", 1000] };
   function normaliser(qte, unite) {
     const u = (unite || "").trim().toLowerCase();
     if (CONV[u]) return { qte: qte * CONV[u][1], unite: CONV[u][0] };
@@ -24,16 +56,22 @@
       if (qte >= 100) return Math.ceil(qte / 10) * 10;
       return Math.ceil(qte / 5) * 5;
     }
-    if (qte < 2) return Math.ceil(qte * 2) / 2;   // demi-unité possible
-    return Math.ceil(qte);                         // on arrondit au-dessus
+    if (qte < 3) return Math.ceil(qte * 4 - 0.01) / 4;   // quarts possibles
+    return Math.ceil(qte - 0.01);
   }
+  const FRACTIONS = { 0.25: "¼", 0.5: "½", 0.75: "¾" };
+  function nombre(n) {
+    const entier = Math.floor(n), reste = Math.round((n - entier) * 100) / 100;
+    if (FRACTIONS[reste]) return (entier ? entier : "") + FRACTIONS[reste];
+    return (Math.round(n * 100) / 100).toLocaleString("fr-FR");
+  }
+  const PLURIEL = ["sachet", "paquet", "pot", "boîte", "botte", "barquette", "tranche", "filet", "pincée"];
   function formater(qte, unite) {
-    const nb = n => (Math.round(n * 100) / 100).toLocaleString("fr-FR");
-    if (unite === "g" && qte >= 1000) return nb(qte / 1000) + " kg";
-    if (unite === "ml" && qte >= 1000) return nb(qte / 1000) + " l";
-    if (unite === "ml" && qte >= 100) return nb(qte / 10) + " cl";
-    if (!unite) return nb(qte);
-    return nb(qte) + " " + unite;
+    if (unite === "g" && qte >= 1000) return nombre(qte / 1000) + " kg";
+    if (unite === "ml" && qte >= 1000) return nombre(qte / 1000) + " l";
+    if (unite === "ml" && qte >= 100) return nombre(qte / 10) + " cl";
+    if (!unite) return nombre(qte);
+    return nombre(qte) + " " + unite + (PLURIEL.includes(unite) && qte > 1 ? "s" : "");
   }
 
   // ---- Tirage au hasard sans doublon ----
@@ -43,16 +81,21 @@
     return a;
   }
   function tirer() {
-    const n = Math.min(etat.nombre, RECETTES.length);
-    etat.tirage = melanger(RECETTES.map((_, i) => i)).slice(0, n).map(index => ({ index, personnes: etat.personnes }));
+    etat.tirage = melanger(filtrees()).slice(0, etat.nombre).map(r => ({ id: r.id, personnes: etat.personnes }));
     etat.coches = {};
     sauver(); afficher();
   }
   function changer(pos) {
-    const pris = new Set(etat.tirage.map(t => t.index));
-    const libres = RECETTES.map((_, i) => i).filter(i => !pris.has(i));
+    const pris = new Set(etat.tirage.map(t => t.id));
+    let libres = filtrees().filter(r => !pris.has(r.id));
+    if (!libres.length) libres = RECETTES.filter(r => !pris.has(r.id));
     if (!libres.length) return;
-    etat.tirage[pos].index = libres[Math.floor(Math.random() * libres.length)];
+    etat.tirage[pos].id = libres[Math.floor(Math.random() * libres.length)].id;
+    sauver(); afficher();
+  }
+  function ajouter(id) {
+    if (etat.tirage.some(t => t.id === id) || etat.tirage.length >= 7) return;
+    etat.tirage.push({ id, personnes: etat.personnes });
     sauver(); afficher();
   }
 
@@ -60,12 +103,13 @@
   function listeCourses() {
     const total = new Map();
     for (const t of etat.tirage) {
-      const r = RECETTES[t.index];
+      const r = parId.get(t.id);
       const facteur = t.personnes / (r.portions || 1);
       for (const ing of r.ingredients) {
+        if (ing.placard && !etat.placard) continue;
         const { qte, unite } = normaliser(ing.quantite * facteur, ing.unite);
         const cle = ing.nom.trim().toLowerCase() + "|" + unite;
-        const ligne = total.get(cle) || { nom: ing.nom.trim(), unite, qte: 0, rayon: ing.rayon || "Autre", recettes: [] };
+        const ligne = total.get(cle) || { nom: ing.nom.trim(), unite, qte: 0, rayon: ing.placard ? "Placard" : (ing.rayon || "Autre"), recettes: [] };
         ligne.qte += qte;
         ligne.recettes.push(r.nom);
         total.set(cle, ligne);
@@ -79,41 +123,72 @@
     }
     const rayons = Object.keys(parRayon).sort((a, b) => {
       const ia = ORDRE_RAYONS.indexOf(a), ib = ORDRE_RAYONS.indexOf(b);
-      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+      return (ia < 0 ? 98 : ia) - (ib < 0 ? 98 : ib);
     });
     return rayons.map(r => ({ rayon: r, lignes: parRayon[r].sort((a, b) => a.nom.localeCompare(b.nom, "fr")) }));
   }
 
   // ---- Affichage ----
   const $ = id => document.getElementById(id);
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const tags = r => `<div class="tags">${[...r.viandes, ...r.feculents, ...r.saisons].map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>`;
+
+  function afficherFiltres() {
+    document.querySelectorAll(".puces").forEach(div => {
+      const g = div.dataset.filtre;
+      div.innerHTML = valeursGroupe(g).map(v => {
+        const n = RECETTES.filter(r => correspond(r, g) && ((r[g] || []).includes(v) || (g === "saisons" && r.saisons.includes("Toute l'année")))).length;
+        const actif = etat.filtres[g].includes(v);
+        return `<button type="button" class="puce ${actif ? "actif" : ""}" data-groupe="${g}" data-valeur="${esc(v)}" ${!n && !actif ? "disabled" : ""}>${esc(v)}<span class="nb">${n}</span></button>`;
+      }).join("");
+    });
+    const n = filtrees().length;
+    $("info-base").textContent = n === RECETTES.length
+      ? RECETTES.length + " recettes dans la base."
+      : n + " recette" + (n > 1 ? "s" : "") + " sur " + RECETTES.length + " correspondent aux filtres.";
+    if ($("recherche").value !== etat.recherche) $("recherche").value = etat.recherche;
+  }
 
   function afficher() {
+    afficherFiltres();
     $("choix-nombre").innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n =>
       `<button type="button" data-n="${n}" class="${n === etat.nombre ? "actif" : ""}">${n}</button>`).join("");
     $("pers-valeur").textContent = etat.personnes;
-    $("info-base").textContent = RECETTES.length + " recettes dans la base.";
+    const pool = filtrees().length;
+    $("tirer").disabled = !pool;
 
     $("zone-recettes").innerHTML = etat.tirage.map((t, pos) => {
-      const r = RECETTES[t.index];
+      const r = parId.get(t.id);
       return `<article class="carte">
         <span class="jour">${JOURS[pos] || "Repas " + (pos + 1)}</span>
         <h3>${esc(r.nom)}</h3>
-        <ul>${r.ingredients.map(i => `<li>${esc(i.nom)}</li>`).join("")}</ul>
+        ${tags(r)}
+        <ul>${r.ingredients.filter(i => !i.placard).map(i => `<li>${esc(i.nom)}</li>`).join("")}</ul>
         <div class="bas">
           <div class="stepper">
             <button type="button" data-moins="${pos}" aria-label="Moins">−</button>
             <span>${t.personnes} pers.</span>
             <button type="button" data-plus="${pos}" aria-label="Plus">+</button>
           </div>
-          <button type="button" data-changer="${pos}">🔄 Changer</button>
+          <button type="button" data-changer="${pos}" title="Tirer une autre recette">🔄</button>
+          <button type="button" data-retirer="${pos}" title="Retirer">✕</button>
         </div>
       </article>`;
-    }).join("");
+    }).join("") + (etat.tirage.length && etat.tirage.length < etat.nombre && pool < etat.nombre
+      ? `<p class="vide">Seulement ${pool} recette(s) correspondent aux filtres.</p>` : "");
 
-    const liste = listeCourses();
+    const liste = filtrees();
+    $("titre-parcourir").textContent = "Parcourir les recettes (" + liste.length + ")";
+    const pris = new Set(etat.tirage.map(t => t.id));
+    $("liste-parcourir").innerHTML = liste.length ? liste.map(r => `<div class="ligne-recette">
+        <div class="infos"><strong>${esc(r.nom)}</strong>${tags(r)}</div>
+        <button type="button" data-ajouter="${r.id}" ${pris.has(r.id) || etat.tirage.length >= 7 ? "disabled" : ""}>${pris.has(r.id) ? "Choisie" : "+ Ajouter"}</button>
+      </div>`).join("") : `<p class="vide">Aucune recette ne correspond.</p>`;
+
+    const courses = listeCourses();
     $("zone-courses").hidden = !etat.tirage.length;
-    $("liste-courses").innerHTML = liste.map(g => `<div class="rayon"><h4>${esc(g.rayon)}</h4>${
+    $("voir-placard").checked = etat.placard;
+    $("liste-courses").innerHTML = courses.map(g => `<div class="rayon ${g.rayon === "Placard" ? "placard" : ""}"><h4>${g.rayon === "Placard" ? "Placard (à vérifier)" : esc(g.rayon)}</h4>${
       g.lignes.map(l => `<label class="${etat.coches[l.cle] ? "coche" : ""}" title="${esc(l.recettes.join(", "))}">
         <input type="checkbox" data-cle="${esc(l.cle)}" ${etat.coches[l.cle] ? "checked" : ""}>
         <span>${esc(l.nom)}</span><span class="qte">${formater(l.qte, l.unite)}</span></label>`).join("")
@@ -121,15 +196,22 @@
   }
 
   function texteCourses() {
-    return listeCourses().map(g => g.rayon.toUpperCase() + "\n" +
-      g.lignes.map(l => "- " + l.nom + " : " + formater(l.qte, l.unite)).join("\n")).join("\n\n");
+    return listeCourses().map(g => (g.rayon === "Placard" ? "PLACARD (À VÉRIFIER)" : g.rayon.toUpperCase()) + "\n" +
+      g.lignes.filter(l => !etat.coches[l.cle]).map(l => "- " + l.nom + " : " + formater(l.qte, l.unite)).join("\n")).join("\n\n");
   }
 
   // ---- Événements ----
   document.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.n) { etat.nombre = +b.dataset.n; sauver(); afficher(); }
+    if (b.dataset.groupe) {
+      const liste = etat.filtres[b.dataset.groupe], v = b.dataset.valeur, i = liste.indexOf(v);
+      if (i >= 0) liste.splice(i, 1); else liste.push(v);
+      sauver(); afficher();
+    }
+    else if (b.dataset.n) { etat.nombre = +b.dataset.n; sauver(); afficher(); }
     else if (b.dataset.changer) changer(+b.dataset.changer);
+    else if (b.dataset.retirer) { etat.tirage.splice(+b.dataset.retirer, 1); sauver(); afficher(); }
+    else if (b.dataset.ajouter) ajouter(+b.dataset.ajouter);
     else if (b.dataset.plus) { etat.tirage[+b.dataset.plus].personnes++; sauver(); afficher(); }
     else if (b.dataset.moins) { const t = etat.tirage[+b.dataset.moins]; if (t.personnes > 1) t.personnes--; sauver(); afficher(); }
     else if (b.id === "pers-plus" || b.id === "pers-moins") {
@@ -137,6 +219,7 @@
       etat.tirage.forEach(t => t.personnes = etat.personnes);
       sauver(); afficher();
     }
+    else if (b.id === "reset-filtres") { GROUPES.forEach(g => etat.filtres[g] = []); etat.recherche = ""; sauver(); afficher(); }
     else if (b.id === "tirer") tirer();
     else if (b.id === "imprimer") window.print();
     else if (b.id === "copier") {
@@ -145,7 +228,9 @@
   });
   document.addEventListener("change", e => {
     if (e.target.dataset.cle) { etat.coches[e.target.dataset.cle] = e.target.checked; sauver(); afficher(); }
+    else if (e.target.id === "voir-placard") { etat.placard = e.target.checked; sauver(); afficher(); }
   });
+  $("recherche").addEventListener("input", e => { etat.recherche = e.target.value.trim(); sauver(); afficher(); });
 
   afficher();
 })();

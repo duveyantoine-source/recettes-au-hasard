@@ -13,6 +13,19 @@
 </header>
 
 <main>
+  <section class="panneau filtres">
+    <div class="entete-filtres">
+      <h2>Filtres</h2>
+      <button type="button" id="reset-filtres" class="lien">Tout effacer</button>
+    </div>
+    <div class="groupe"><span class="label">Viande</span><div class="puces" data-filtre="viandes"></div></div>
+    <div class="groupe"><span class="label">Féculent</span><div class="puces" data-filtre="feculents"></div></div>
+    <div class="groupe"><span class="label">Saison</span><div class="puces" data-filtre="saisons"></div></div>
+    <div class="groupe"><span class="label">Légume</span><div class="puces" data-filtre="legumes"></div></div>
+    <div class="groupe"><span class="label">Recherche</span><input type="search" id="recherche" placeholder="ex. curry, chorizo, épinards…"></div>
+    <p id="info-base" class="petit"></p>
+  </section>
+
   <section class="panneau reglages">
     <div class="champ">
       <span class="label">Combien de recettes ?</span>
@@ -27,15 +40,20 @@
       </div>
     </div>
     <button type="button" id="tirer" class="principal">Tirer au hasard</button>
-    <p id="info-base" class="petit"></p>
   </section>
 
   <section id="zone-recettes" class="recettes"></section>
+
+  <details class="panneau parcourir">
+    <summary id="titre-parcourir">Parcourir les recettes</summary>
+    <div id="liste-parcourir"></div>
+  </details>
 
   <section id="zone-courses" class="panneau courses" hidden>
     <div class="entete-courses">
       <h2>🛒 Liste de courses</h2>
       <div class="actions">
+        <label class="petit-choix"><input type="checkbox" id="voir-placard"> Inclure le placard</label>
         <button type="button" id="copier">Copier</button>
         <button type="button" id="imprimer">Imprimer</button>
       </div>

@@ -1,20 +1,20 @@
 # Recettes au hasard
 
-Petite app web (HTML/JS, sans serveur) :
-- tire au hasard 1 à 7 recettes (une par jour), sans doublon, avec un bouton « Changer » par recette ;
+Petite app web (HTML/JS, sans serveur) pour la base de 89 recettes HelloFresh :
+- filtre par **viande** (bœuf, porc, poulet, dinde, végétarien), **féculent** (riz, pâtes, nouilles, semoule…),
+  **saison** et **légume**, plus une recherche libre ;
+- tire au hasard 1 à 7 recettes (une par jour) parmi les recettes filtrées, sans doublon ;
+  bouton 🔄 pour changer une recette, ✕ pour la retirer, ou « Parcourir » pour en choisir une à la main ;
 - ajuste les quantités selon le nombre de personnes (global ou par recette) ;
 - génère une liste de courses fusionnée, classée par rayon, à cocher, copier ou imprimer.
+  Les ingrédients « à ajouter vous-même » des fiches sont regroupés dans « Placard (à vérifier) ».
 
-## Utiliser
-Ouvrir `index.html` dans un navigateur, ou l'héberger sur GitHub Pages
-(Settings → Pages → Deploy from branch → `main` / racine).
+## La base de recettes
+- `recettes.js` : la base utilisée par l'app (`window.RECETTES`). `recettes.json` : la même chose en JSON.
+- Chaque recette : `nom`, `portions` (nombre de personnes de la fiche), `viandes`, `feculents`, `legumes`,
+  `saisons`, `ingredients` (`nom`, `quantite`, `unite`, `rayon`, `placard`).
+- Saison = saison de la semaine de livraison imprimée sur la fiche ; « Toute l'année » quand elle est illisible.
+- Les unités « sachet », « paquet », « pot » sont celles des fiches HelloFresh.
 
-## Ajouter des recettes
-Tout est dans `recettes.js`. Chaque recette :
-```js
-{ nom: "Nom", portions: 4, ingredients: [
-  { nom: "Oignon", quantite: 1, unite: "", rayon: "Fruits et légumes" },
-  { nom: "Riz", quantite: 300, unite: "g", rayon: "Épicerie" } ] }
-```
-Unités additionnées automatiquement : g/kg, ml/cl/l. Un même ingrédient doit avoir le même nom
-dans toutes les recettes pour être regroupé.
+## Mettre en ligne
+GitHub → Settings → Pages → Deploy from branch → `main` / `(root)`.
