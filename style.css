@@ -27,7 +27,8 @@ button.principal { background:var(--accent); color:#fff; border-color:var(--acce
 .carte .bas { display:flex; justify-content:space-between; align-items:center; margin-top:auto; }
 .courses h2 { margin:0; }
 .entete-courses { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
-.actions { display:flex; gap:8px; }
+.actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.actions button, .actions label { white-space:nowrap; }
 .rayon h4 { margin:16px 0 6px; font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; color:var(--doux); }
 .rayon label { display:flex; gap:10px; align-items:baseline; padding:5px 0; border-bottom:1px dashed var(--bord); }
 .rayon label.coche span { text-decoration:line-through; color:#aaa; }

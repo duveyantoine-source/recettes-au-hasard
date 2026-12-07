@@ -33,3 +33,8 @@ Les étapes sont lues automatiquement sur les scans, puis relues : 20 fiches mal
 ## +1 recette
 Après un tirage, la carte « ＋1 recette » ajoute une recette au hasard (filtres et option « Varier »
 respectés), jusqu'à 7.
+
+## Envoyer vers Google Keep
+Le bouton « 📝 Envoyer vers Keep » ouvre le menu de partage du téléphone avec la liste (un article
+par ligne, articles déjà cochés exclus). Choisir Keep, puis dans la note : ⋮ → « Afficher les cases
+à cocher ». Sur ordinateur (sans menu de partage), la liste est copiée : la coller dans une note Keep.

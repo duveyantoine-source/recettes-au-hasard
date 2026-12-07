@@ -297,6 +297,36 @@
       g.lignes.filter(l => !etat.coches[l.cle]).map(l => "- " + l.nom + " : " + formater(l.qte, l.unite)).join("\n")).join("\n\n");
   }
 
+  // Texte pour Google Keep : un article par ligne (Keep transforme chaque ligne en case à cocher).
+  function texteKeep() {
+    return listeCourses().flatMap(g => g.lignes.filter(l => !etat.coches[l.cle])
+      .map(l => l.nom + " : " + formater(l.qte, l.unite) + (g.rayon === "Placard" ? " (placard ?)" : ""))).join("\n");
+  }
+  function copierTexte(txt) {
+    if (navigator.clipboard && window.isSecureContext)
+      return navigator.clipboard.writeText(txt).catch(() => copierAncien(txt));
+    return copierAncien(txt);
+  }
+  function copierAncien(txt) {
+    const t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select();
+    try { document.execCommand("copy"); } finally { t.remove(); }
+    return Promise.resolve();
+  }
+  function confirmer(b, msg, duree = 2500) {
+    const avant = b.textContent; b.textContent = msg; setTimeout(() => b.textContent = avant, duree);
+  }
+  async function envoyerKeep(b) {
+    const titre = "Courses (" + etat.tirage.length + " recette" + (etat.tirage.length > 1 ? "s" : "") + ")";
+    const texte = texteKeep();
+    if (!texte) return confirmer(b, "Liste vide");
+    if (navigator.share) {
+      try { await navigator.share({ title: titre, text: texte }); return; }
+      catch (err) { if (err.name === "AbortError") return; }
+    }
+    await copierTexte(texte);
+    confirmer(b, "Copié ✓ Colle-le dans une note Keep", 3500);
+  }
+
   // ---- Événements ----
   document.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
@@ -333,9 +363,8 @@
     else if (b.id === "plus-une") ajouterHasard();
     else if (b.id === "tirer") tirer();
     else if (b.id === "imprimer") window.print();
-    else if (b.id === "copier") {
-      navigator.clipboard.writeText(texteCourses()).then(() => { b.textContent = "Copié ✓"; setTimeout(() => b.textContent = "Copier", 1500); });
-    }
+    else if (b.id === "keep") envoyerKeep(b);
+    else if (b.id === "copier") copierTexte(texteCourses()).then(() => confirmer(b, "Copié ✓", 1500));
   });
   document.addEventListener("change", e => {
     if (e.target.dataset.etape != null && fiche) {
